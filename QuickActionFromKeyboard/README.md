@@ -13,18 +13,20 @@ Autor: ZG
 | `D` | Usuń |
 | `F` | Przekaż dalej |
 
-Klawisze działają, gdy fokus jest na liście wiadomości, w panelu podglądu albo w osobnym oknie wiadomości. Na liście akcja dotyczy zaznaczonych wiadomości, w podglądzie i w oknie wiadomości tej, która jest otwarta.
+Klawisze działają z listy wiadomości, z panelu podglądu i z osobnego okna wiadomości. Na liście akcja dotyczy zaznaczonych wiadomości, w podglądzie i w oknie wiadomości tej, która jest otwarta.
 
-Wtyczka nie reaguje, gdy piszesz w polu tekstowym (wyszukiwarka, szybki filtr, edytor wiadomości), gdy fokus jest w drzewie folderów ani gdy wciśnięty jest Ctrl, Cmd, Alt lub Shift.
+Jedyny wyjątek to pola tekstowe (wyszukiwarka, szybki filtr, edytor wiadomości): tam litery wpisują się normalnie. Wtyczka nie reaguje też, gdy wciśnięty jest Ctrl, Cmd, Alt lub Shift.
 
 ## Co zmienia względem Betterbirda
 
-Betterbird ma własne skróty pod częścią tych liter. Wtyczka je zastępuje:
+Betterbird ma własne skróty pod częścią tych liter. Wtyczka przy starcie najpierw je wyłącza (ustawia `disabled` na elementach `<key>` bez modyfikatorów w oknie głównym i w oknie wiadomości), a dopiero potem zaczyna nasłuchiwać klawiszy:
 
 - `S` zwykle przełącza gwiazdkę. Z wtyczką zapisuje zadanie.
 - `F` zwykle przechodzi do następnej wiadomości. Z wtyczką przekazuje dalej.
 - `A` archiwizuje tak samo jak wcześniej.
 - `D` nie miało przypisanej akcji.
+
+Skróty z modyfikatorami (na przykład Ctrl+F, Cmd+S) zostają bez zmian. Litery w menu obok poleceń nadal się wyświetlają, ale wbudowane skróty pod nimi nie działają, dopóki wtyczka jest włączona.
 
 Usuwanie pod `D` działa jak klawisz Delete: wiadomość trafia do kosza, bez pytania o potwierdzenie.
 

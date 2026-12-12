@@ -9,7 +9,7 @@ Sprawdzone na Betterbirdzie 153.9.0esr-bb15 (macOS).
 | Wtyczka | Wersja | Co robi | Źródła | Osobne repozytorium |
 | --- | --- | --- | --- | --- |
 | SearchListView | 1.0.0 | Wyniki wyszukiwania otwierają się od razu jako zwykła lista wiadomości, bez widoku fasetowego. | [SearchListView/](SearchListView/) | [ziemowit-gil/SearchListView](https://github.com/ziemowit-gil/SearchListView) |
-| QuickActionFromKeyboard | 1.0.0 | Akcje na wiadomości pod jednym klawiszem: A, S, D, F. | [QuickActionFromKeyboard/](QuickActionFromKeyboard/) | brak, tylko tutaj |
+| QuickActionFromKeyboard | 1.1.0 | Akcje na wiadomości pod jednym klawiszem: A, S, D, F. | [QuickActionFromKeyboard/](QuickActionFromKeyboard/) | brak, tylko tutaj |
 | Wygląd eM Client | 3.5.1 | Układ i wygląd podobny do eM Client, panel historii korespondencji z osobą, otwieranie w oknach zamiast kart. | [emclient-look/](emclient-look/) | brak, tylko tutaj |
 | eM Client: motywy i ikony | 1.0.0 | Jasny i ciemny motyw oraz cienkie ikony Fluent. | [emclient-look/theme/](emclient-look/theme/), [emclient-look/theme-plus/](emclient-look/theme-plus/) | brak, tylko tutaj |
 | Betterbird to Todoist | 1.1.0 | Dodaje zaznaczone wiadomości jako zadania w Todoist. | [betterbird-to-todoist/](betterbird-to-todoist/) | brak, tylko tutaj |

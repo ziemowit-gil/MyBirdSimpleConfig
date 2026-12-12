@@ -16,25 +16,49 @@ const COMMANDS = {
 const taskListeners = new Set();
 let started = false;
 
-// Okno about:3pane albo about:message, do którego należy element z fokusem.
-function mailContext(target) {
+const MAIL_TABS = ["mail3PaneTab", "mailMessageTab"];
+const KEYS = ["a", "s", "d", "f"];
+
+// Okno about:3pane albo about:message, którego dotyczy klawisz.
+function mailContext(target, topWin) {
   let win = target?.ownerGlobal;
-  for (let i = 0; win && i < 4; i++) {
+  for (let i = 0; win && win != topWin && i < 5; i++) {
     const url = win.document.documentURI;
-    if (url == "about:message") {
+    if (url == "about:message" || url == "about:3pane") {
       return win;
     }
-    if (url == "about:3pane") {
-      // Tylko lista wiadomości. W drzewie folderów litery służą do wyszukiwania folderu.
-      return target.ownerGlobal == win && !target.closest?.("#threadPane") ? null : win;
-    }
-    const holder = win.docShell?.chromeEventHandler;
-    if (!holder || !["messagepane", "multiMessageBrowser", "messageBrowser"].includes(holder.id)) {
+    win = win.docShell?.chromeEventHandler?.ownerGlobal;
+  }
+  // Fokus poza listą i wiadomością (np. na przycisku paska): bierzemy bieżącą kartę poczty.
+  const tabmail = topWin.document.getElementById("tabmail");
+  if (tabmail) {
+    if (!MAIL_TABS.includes(tabmail.currentTabInfo?.mode?.name)) {
       return null;
     }
-    win = holder.ownerGlobal;
+    return tabmail.currentAboutMessage || tabmail.currentAbout3Pane || null;
   }
-  return null;
+  return topWin.document.getElementById("messageBrowser")?.contentWindow || null;
+}
+
+// Wbudowane skróty Betterbirda pod tymi samymi literami (bez modyfikatorów) są wyłączane,
+// zanim wtyczka zacznie nasłuchiwać klawiszy. Przy wyłączeniu wtyczki wracają.
+function disableBuiltInKeys(win) {
+  for (const key of win.document.querySelectorAll("key[key]")) {
+    if (key.getAttribute("modifiers") || key.hasAttribute("disabled")) {
+      continue;
+    }
+    if (KEYS.includes(key.getAttribute("key").toLowerCase())) {
+      key.setAttribute("disabled", "true");
+      key.setAttribute("data-quickaction-disabled", "true");
+    }
+  }
+}
+
+function restoreBuiltInKeys(win) {
+  for (const key of win.document.querySelectorAll("key[data-quickaction-disabled]")) {
+    key.removeAttribute("disabled");
+    key.removeAttribute("data-quickaction-disabled");
+  }
 }
 
 function isTyping(target) {
@@ -44,6 +68,7 @@ function isTyping(target) {
     name == "textarea" ||
     name == "select" ||
     name == "search-textbox" ||
+    name == "moz-input-search" ||
     target?.isContentEditable ||
     !!target?.closest?.("[contenteditable='true'], input, textarea")
   );
@@ -54,14 +79,14 @@ function onKeyDown(event) {
     return;
   }
   const key = event.key?.toLowerCase();
-  if (key != "s" && !(key in COMMANDS)) {
+  if (!KEYS.includes(key)) {
     return;
   }
   const target = event.originalTarget || event.target;
   if (isTyping(target)) {
     return;
   }
-  const ctx = mailContext(target);
+  const ctx = mailContext(target, event.currentTarget);
   const controller = ctx?.commandController;
   if (!controller) {
     return;
@@ -82,7 +107,6 @@ function onKeyDown(event) {
     }
     controller.doCommand(cmd, event);
   }
-  // Blokuje wbudowane skróty pod tymi samymi literami (S gwiazdka, F następna wiadomość).
   event.preventDefault();
   event.stopPropagation();
 }
@@ -90,6 +114,7 @@ function onKeyDown(event) {
 function hook(win) {
   if (!win._quickActionFromKeyboard) {
     win._quickActionFromKeyboard = true;
+    disableBuiltInKeys(win);
     win.addEventListener("keydown", onKeyDown, true);
   }
 }
@@ -97,6 +122,7 @@ function hook(win) {
 function unhook(win) {
   if (win._quickActionFromKeyboard) {
     win.removeEventListener("keydown", onKeyDown, true);
+    restoreBuiltInKeys(win);
     delete win._quickActionFromKeyboard;
   }
 }
