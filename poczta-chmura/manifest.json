@@ -1,0 +1,56 @@
+{
+  "manifest_version": 2,
+  "name": "FEER: Poczta i chmura",
+  "description": "Konto dPoczty, kontakty (CardDAV) i kalendarze (CalDAV) z chmury FEER oraz duże załączniki przez WebDAV.",
+  "version": "1.2.0",
+  "author": "Fundacja FEER",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "poczta-chmura@feer.org.pl",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "https://atlas.feer.org.pl/*",
+    "https://*.feer.org.pl/*"
+  ],
+  "background": {
+    "scripts": [
+      "common.js",
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_title": "FEER: Poczta i chmura",
+    "default_icon": "icon.svg"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "64": "icon.svg"
+  },
+  "cloud_file": {
+    "name": "Chmura FEER",
+    "management_url": "options.html",
+    "reuse_uploads": true
+  },
+  "experiment_apis": {
+    "feercloud": {
+      "schema": "api/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "feercloud"
+          ]
+        ],
+        "script": "api/implementation.js"
+      }
+    }
+  }
+}

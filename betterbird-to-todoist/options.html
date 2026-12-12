@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Betterbird to Todoist – opcje</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 12px 16px; max-width: 520px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    label.check { font-weight: normal; }
+    input[type="password"], input[type="text"], select { width: 100%; box-sizing: border-box; padding: 5px 8px; margin-top: 4px; }
+    .hint { color: GrayText; font-size: 12px; margin: 2px 0 0; }
+    button { margin-top: 8px; padding: 5px 10px; }
+    #status { min-height: 1.5em; margin: 10px 0 0; }
+  </style>
+</head>
+<body>
+  <label for="token">Token API Todoist</label>
+  <input id="token" type="password" autocomplete="off">
+  <p class="hint">Todoist → Ustawienia → Integracje → Dla programistów → Token API. Token zostaje w tym profilu Betterbirda.</p>
+  <button id="loadProjects" type="button">Sprawdź token i wczytaj projekty</button>
+
+  <label for="project">Projekt</label>
+  <select id="project"><option value="">Skrzynka spraw (domyślnie)</option></select>
+
+  <label for="dueString">Termin (opcjonalnie)</label>
+  <input id="dueString" type="text" placeholder="np. dziś, jutro, w piątek">
+
+  <label class="check"><input id="includeBody" type="checkbox"> Dołącz początek treści wiadomości do opisu zadania</label>
+
+  <p id="status" role="status"></p>
+  <script src="options.js"></script>
+</body>
+</html>

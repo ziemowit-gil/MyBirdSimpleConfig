@@ -1,0 +1,50 @@
+{
+  "manifest_version": 2,
+  "name": "eM Client – jasny",
+  "description": "Kolory w stylu eM Client (jasny) dla Betterbirda.",
+  "version": "1.0.0",
+  "author": "Fundacja FEER",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "emclient-theme-light@feer.org.pl",
+      "strict_min_version": "128.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#ffffff",
+      "frame_inactive": "#f5f5f5",
+      "tab_background_text": "#1b1b1b",
+      "tab_selected": "#ffffff",
+      "tab_text": "#1b1b1b",
+      "tab_line": "#f7941d",
+      "toolbar": "#ffffff",
+      "toolbar_text": "#1b1b1b",
+      "toolbar_field": "#ffffff",
+      "toolbar_field_text": "#1b1b1b",
+      "toolbar_field_border": "#c8c8c8",
+      "toolbar_field_focus": "#ffffff",
+      "toolbar_field_border_focus": "#0b74de",
+      "toolbar_top_separator": "#e3e3e3",
+      "toolbar_bottom_separator": "#e3e3e3",
+      "button_background_hover": "#eef3fb",
+      "button_background_active": "#dbe8fb",
+      "sidebar": "#f7f7f7",
+      "sidebar_text": "#1b1b1b",
+      "sidebar_border": "#e3e3e3",
+      "sidebar_highlight": "#dbe8fb",
+      "sidebar_highlight_text": "#1b1b1b",
+      "popup": "#ffffff",
+      "popup_text": "#1b1b1b",
+      "popup_border": "#d0d0d0",
+      "popup_highlight": "#dbe8fb",
+      "popup_highlight_text": "#1b1b1b",
+      "spaces_toolbar": "#f2f2f2",
+      "spaces_toolbar_text": "#3a3a3a"
+    },
+    "properties": {
+      "color_scheme": "light",
+      "content_color_scheme": "light"
+    }
+  }
+}

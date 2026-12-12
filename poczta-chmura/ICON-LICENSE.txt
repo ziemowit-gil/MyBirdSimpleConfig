@@ -1,0 +1,4 @@
+Ikony: Fluent UI System Icons (pakiet npm @fluentui/svg-icons 1.1.348)
+Copyright (c) 2020 Microsoft Corporation
+Licencja MIT: https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE
+Zmiana: dodane atrybuty fill="context-fill" i fill-opacity="context-fill-opacity", żeby ikony przyjmowały kolor z motywu Betterbirda.

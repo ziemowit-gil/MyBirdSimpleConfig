@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "QuickActionFromKeyboard",
+  "description": "Szybkie akcje na wiadomości jednym klawiszem: A archiwizuj, S zachowaj jako zadanie, D usuń, F przekaż dalej.",
+  "version": "1.0.0",
+  "author": "ZG",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "quickactionfromkeyboard@zg.local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": ["notifications"],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "experiment_apis": {
+    "quickAction": {
+      "schema": "api/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["quickAction"]],
+        "script": "api/implementation.js"
+      }
+    }
+  }
+}

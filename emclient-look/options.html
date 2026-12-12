@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wygląd eM Client: ustawienia</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="app">
+  <nav class="side">
+    <h1>Wygląd eM Client</h1>
+    <div role="tablist" aria-orientation="vertical" aria-label="Sekcje ustawień" id="tabs">
+      <button role="tab" id="t-start" aria-controls="p-start" aria-selected="true">Szybki start</button>
+      <button role="tab" id="t-look" aria-controls="p-look" aria-selected="false" tabindex="-1">Wygląd</button>
+      <button role="tab" id="t-mail" aria-controls="p-mail" aria-selected="false" tabindex="-1">Poczta</button>
+      <button role="tab" id="t-bars" aria-controls="p-bars" aria-selected="false" tabindex="-1">Foldery i paski</button>
+      <button role="tab" id="t-cal" aria-controls="p-cal" aria-selected="false" tabindex="-1">Kalendarz</button>
+      <button role="tab" id="t-write" aria-controls="p-write" aria-selected="false" tabindex="-1">Pisanie i skróty</button>
+      <button role="tab" id="t-perf" aria-controls="p-perf" aria-selected="false" tabindex="-1">Wydajność</button>
+    </div>
+  </nav>
+
+  <main>
+    <form id="settings" novalidate>
+
+      <section role="tabpanel" id="p-start" aria-labelledby="t-start">
+        <h2>Szybki start</h2>
+        <p class="lead">Jeden przycisk ustawia wszystko tak, żeby Betterbird jak najbardziej przypominał eM Client. Szczegóły zmienisz w pozostałych zakładkach.</p>
+        <div class="actions">
+          <button type="button" id="preset" class="primary big">Ustaw jak eM Client</button>
+          <button type="button" id="reset" class="secondary">Przywróć wygląd Betterbirda</button>
+        </div>
+        <p class="help">Przywracanie cofa zmiany dodatku w ustawieniach programu, paskach, folderach i stylu. Konta, kontakty i kalendarze zostają.</p>
+      </section>
+
+      <section role="tabpanel" id="p-look" aria-labelledby="t-look" hidden>
+        <h2>Wygląd</h2>
+        <div class="row">
+          <label for="themeMode">Kolory okna</label>
+          <select id="themeMode" name="themeMode">
+            <option value="auto">eM Client, jasne lub ciemne jak system</option>
+            <option value="light">eM Client, jasne</option>
+            <option value="dark">eM Client, ciemne</option>
+            <option value="none">Bez zmian (motyw Betterbirda)</option>
+          </select>
+        </div>
+        <label><input type="checkbox" name="systemTheme"> Włącz motyw systemowy Betterbirda</label>
+        <label><input type="checkbox" name="style"> Wyróżnij przyciski „Napisz” i „Wyślij” kolorem</label>
+        <div class="row">
+          <label for="accent">Kolor wyróżnienia</label>
+          <input type="color" id="accent" name="accent">
+        </div>
+        <label><input type="checkbox" name="fluentIcons"> Cienkie ikony w stylu eM Client (Fluent)</label>
+        <label><input type="checkbox" name="monoIcons"> Jednokolorowe, stonowane ikony folderów</label>
+        <label><input type="checkbox" name="emList"> Lista wiadomości jak w eM Client (zaznaczenie na jasnoniebiesko, pogrubiony nadawca)</label>
+        <label><input type="checkbox" name="emView"> Podgląd wiadomości jako karty (nagłówek i treść)</label>
+        <label><input type="checkbox" name="emCompose"> Okno pisania: zaokrąglone pola, DW i UDW jako linki</label>
+        <label><input type="checkbox" name="emCalendar"> Kalendarz: zaokrąglone wydarzenia, dzisiejszy dzień w niebieskim kółku</label>
+        <div class="row">
+          <label for="density">Gęstość</label>
+          <select id="density" name="density">
+            <option value="0">Kompaktowa</option>
+            <option value="1">Domyślna</option>
+            <option value="2">Luźna</option>
+          </select>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="p-mail" aria-labelledby="t-mail" hidden>
+        <h2>Poczta</h2>
+        <div class="row">
+          <label for="layout">Układ okna</label>
+          <select id="layout" name="layout">
+            <option value="2">Pionowy (3 kolumny)</option>
+            <option value="1">Szeroki</option>
+            <option value="0">Klasyczny</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="listView">Lista wiadomości</label>
+          <select id="listView" name="listView">
+            <option value="cards">Karty</option>
+            <option value="table">Tabela</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="cardRows">Wierszy na karcie</label>
+          <select id="cardRows" name="cardRows">
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="grouping">Grupowanie</label>
+          <select id="grouping" name="grouping" aria-describedby="grouping-help">
+            <option value="threads">Wątki (rozmowy)</option>
+            <option value="date">Według daty (Dzisiaj, Wczoraj, Starsze)</option>
+            <option value="none">Bez grupowania</option>
+          </select>
+        </div>
+        <p id="grouping-help" class="help">Betterbird nie łączy wątków z grupami dat, trzeba wybrać jedno.</p>
+        <label><input type="checkbox" name="allFolders"> Zastosuj grupowanie we wszystkich istniejących folderach</label>
+        <label><input type="checkbox" name="conversationView" aria-describedby="conv-help"> Widok rozmowy z boku</label>
+        <p id="conv-help" class="help">Kliknięcie zwiniętego wątku pokazuje w panelu wszystkie wiadomości jedna pod drugą. Funkcja eksperymentalna.</p>
+        <div class="row">
+          <label for="doubleClick">Podwójne kliknięcie</label>
+          <select id="doubleClick" name="doubleClick">
+            <option value="none">Nic, czytam w panelu z boku</option>
+            <option value="tab">Otwiera wiadomość w karcie</option>
+            <option value="window">Otwiera wiadomość w oknie</option>
+          </select>
+        </div>
+        <label><input type="checkbox" name="resultsInWindow"> Wyniki wyszukiwania i rozmowy otwieraj w osobnym oknie, nie w karcie</label>
+        <label><input type="checkbox" name="clickOpens"> Pojedyncze kliknięcie (gdy panel podglądu jest ukryty) i Enter otwierają wiadomość w oknie</label>
+        <label><input type="checkbox" name="junkOff"> Wyłącz filtr niechcianej poczty Betterbirda na wszystkich kontach</label>
+        <label><input type="checkbox" name="emHeader"> Nagłówek wiadomości jak w eM Client (duży awatar, duży temat, ikony)</label>
+      </section>
+
+      <section role="tabpanel" id="p-bars" aria-labelledby="t-bars" hidden>
+        <h2>Foldery i paski</h2>
+        <div class="row">
+          <label for="folderMode">Panel folderów</label>
+          <select id="folderMode" name="folderMode">
+            <option value="all">Tylko konta</option>
+            <option value="smart">Tylko zjednoczone foldery</option>
+            <option value="both">Zjednoczone i konta</option>
+          </select>
+        </div>
+        <label><input type="checkbox" name="compactFolders"> Widok kompaktowy folderów</label>
+        <label><input type="checkbox" name="cleanFolderHeader"> Ukryj belkę nad folderami (mniej pustego miejsca na górze)</label>
+        <label><input type="checkbox" name="spacesHidden"> Zwiń pasek przestrzeni po lewej</label>
+        <div class="row">
+          <label for="todayPane">Okienko dnia (prawy panel)</label>
+          <select id="todayPane" name="todayPane">
+            <option value="hidden">Zwinięte (F11 je pokazuje)</option>
+            <option value="events">Same wydarzenia</option>
+            <option value="both">Wydarzenia i zadania</option>
+          </select>
+        </div>
+        <label id="menubarLabel"><input type="checkbox" name="hideMenubar"> Ukryj pasek menu (Alt go pokazuje)</label>
+        <label><input type="checkbox" name="hideStatusbar"> Ukryj pasek stanu</label>
+        <div class="row">
+          <label for="toolbarStyle">Przyciski paska</label>
+          <select id="toolbarStyle" name="toolbarStyle">
+            <option value="0">Ikona obok tekstu</option>
+            <option value="1">Ikona nad tekstem</option>
+            <option value="2">Same ikony</option>
+            <option value="3">Sam tekst</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>Przyciski na pasku poczty</legend>
+          <ul class="items" id="toolbarItems"></ul>
+        </fieldset>
+      </section>
+
+      <section role="tabpanel" id="p-cal" aria-labelledby="t-cal" hidden>
+        <h2>Kalendarz</h2>
+        <div class="row">
+          <label for="calendarView">Widok</label>
+          <select id="calendarView" name="calendarView">
+            <option value="day">Dzień</option>
+            <option value="week">Tydzień</option>
+            <option value="multiweek">Kilka tygodni</option>
+            <option value="month">Miesiąc</option>
+          </select>
+        </div>
+        <label><input type="checkbox" name="workdaysOnly"> Pokazuj tylko dni robocze</label>
+        <label><input type="checkbox" name="weekStartMonday"> Tydzień zaczyna się w poniedziałek</label>
+        <fieldset>
+          <legend>Dni robocze</legend>
+          <div class="days" id="workdays"></div>
+        </fieldset>
+        <div class="row">
+          <label for="dayStart">Początek dnia</label>
+          <select id="dayStart" name="dayStart"></select>
+        </div>
+        <div class="row">
+          <label for="dayEnd">Koniec dnia</label>
+          <select id="dayEnd" name="dayEnd"></select>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="p-write" aria-labelledby="t-write" hidden>
+        <h2>Pisanie i skróty</h2>
+        <label><input type="checkbox" name="replyOnTop"> Odpowiedź nad cytowanym tekstem (wszystkie konta)</label>
+        <label><input type="checkbox" name="notifyAlert"> Powiadomienie systemowe o nowej poczcie</label>
+        <label><input type="checkbox" name="notifySound"> Dźwięk przy nowej poczcie</label>
+        <label><input type="checkbox" name="shortcuts" aria-describedby="sc-help"> Skróty klawiszowe z eM Client</label>
+        <div id="sc-help" class="help">
+          <p>Ctrl+F przekaż, Ctrl+Q oznacz jako przeczytane, Ctrl+U oznacz jako nieprzeczytane, F9 pobierz pocztę, Ctrl+Shift+H historia z osobą. Na Macu zamiast Ctrl jest Cmd.</p>
+          <p>Ctrl+R (odpowiedz), Ctrl+Shift+R (odpowiedz wszystkim), Ctrl+N (nowa wiadomość) i Delete (usuń) Betterbird ma już sam.</p>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="p-perf" aria-labelledby="t-perf" hidden>
+        <h2>Wydajność</h2>
+        <label><input type="checkbox" name="light" aria-describedby="light-help"> Tryb lekki</label>
+        <p id="light-help" class="help">Wyłącza czat, stronę startową, animacje, płynne przewijanie, telemetrię i sprawdzanie domyślnego programu pocztowego. Indeks wiadomości zostaje, bo korzysta z niego widok rozmowy i wyszukiwanie.</p>
+        <label><input type="checkbox" name="closeTabs"> Zamykaj dodatkowe karty przy starcie</label>
+      </section>
+
+      <div class="savebar" id="savebar" hidden>
+        <button type="submit" class="primary">Zapisz i zastosuj</button>
+      </div>
+    </form>
+
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+</div>
+<script src="iconcss.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

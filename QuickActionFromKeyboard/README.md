@@ -1,0 +1,70 @@
+# QuickActionFromKeyboard
+
+Mała wtyczka do Betterbirda. Dodaje szybkie akcje na wiadomości pod jednym klawiszem, bez Ctrl ani Cmd.
+
+Autor: ZG
+
+## Klawisze
+
+| Klawisz | Akcja |
+| --- | --- |
+| `A` | Archiwizuj |
+| `S` | Zachowaj jako zadanie |
+| `D` | Usuń |
+| `F` | Przekaż dalej |
+
+Klawisze działają, gdy fokus jest na liście wiadomości, w panelu podglądu albo w osobnym oknie wiadomości. Na liście akcja dotyczy zaznaczonych wiadomości, w podglądzie i w oknie wiadomości tej, która jest otwarta.
+
+Wtyczka nie reaguje, gdy piszesz w polu tekstowym (wyszukiwarka, szybki filtr, edytor wiadomości), gdy fokus jest w drzewie folderów ani gdy wciśnięty jest Ctrl, Cmd, Alt lub Shift.
+
+## Co zmienia względem Betterbirda
+
+Betterbird ma własne skróty pod częścią tych liter. Wtyczka je zastępuje:
+
+- `S` zwykle przełącza gwiazdkę. Z wtyczką zapisuje zadanie.
+- `F` zwykle przechodzi do następnej wiadomości. Z wtyczką przekazuje dalej.
+- `A` archiwizuje tak samo jak wcześniej.
+- `D` nie miało przypisanej akcji.
+
+Usuwanie pod `D` działa jak klawisz Delete: wiadomość trafia do kosza, bez pytania o potwierdzenie.
+
+## Zachowaj jako zadanie
+
+`S` nie zapisuje zadania samodzielnie. Wtyczka wysyła polecenie `add-selected` do dodatku o identyfikatorze `betterbird-to-todoist@local`, który tworzy zadanie w Todoist z zaznaczonej wiadomości. Jeśli tego dodatku nie ma albo nie obsługuje polecenia, po naciśnięciu `S` pojawia się powiadomienie z informacją, a pozostałe klawisze działają normalnie.
+
+Żeby podłączyć inny menedżer zadań, zmień identyfikator w [background.js](background.js) i dodaj w swoim dodatku nasłuch `runtime.onMessageExternal` na `{ cmd: "add-selected" }`.
+
+## Wymagania
+
+- Betterbird 128 lub nowszy. Sprawdzone na wersji 153.9.0esr-bb15.
+
+## Instalacja
+
+1. Zbuduj plik wtyczki:
+
+   ```bash
+   ./build.sh
+   ```
+
+2. W Betterbirdzie otwórz Dodatki i motywy, kliknij koło zębate i wybierz „Zainstaluj dodatek z pliku…”.
+3. Wskaż `quickactionfromkeyboard.xpi`.
+
+Wtyczka używa Experiment API, więc przy instalacji program pokaże prośbę o pełny dostęp. Cała obsługa klawiszy jest w jednym pliku: [api/implementation.js](api/implementation.js).
+
+## Odinstalowanie
+
+Dodatki i motywy → QuickActionFromKeyboard → Usuń. Wbudowane skróty Betterbirda wracają od razu.
+
+## Pliki
+
+| Plik | Rola |
+| --- | --- |
+| `manifest.json` | opis wtyczki |
+| `background.js` | przekazuje `S` do dodatku z zadaniami |
+| `api/schema.json` | definicja Experiment API |
+| `api/implementation.js` | nasłuch klawiszy w oknach poczty i wykonanie poleceń |
+| `build.sh` | pakuje wtyczkę do `quickactionfromkeyboard.xpi` |
+
+## Licencja
+
+[MIT](LICENSE)

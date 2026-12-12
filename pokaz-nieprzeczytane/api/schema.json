@@ -1,0 +1,52 @@
+[
+  {
+    "namespace": "nieprzeczytaneUi",
+    "functions": [
+      {
+        "name": "sync",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "open",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "fetchHeaders",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "report",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "openAtStartup",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "apply",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "opts",
+            "type": "object",
+            "properties": {
+              "place": { "type": "string", "enum": ["both", "toolbar", "pane"] },
+              "count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

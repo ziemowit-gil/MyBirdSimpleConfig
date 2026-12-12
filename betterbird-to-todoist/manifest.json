@@ -1,0 +1,24 @@
+{
+  "manifest_version": 2,
+  "name": "Betterbird to Todoist",
+  "description": "Dodaje zaznaczone wiadomości jako zadania w Todoist.",
+  "version": "1.1.0",
+  "browser_specific_settings": {
+    "gecko": { "id": "betterbird-to-todoist@local", "strict_min_version": "128.0" }
+  },
+  "icons": { "32": "icon.svg", "64": "icon.svg" },
+  "permissions": ["messagesRead", "menus", "storage", "notifications", "https://api.todoist.com/*"],
+  "background": { "scripts": ["background.js"] },
+  "message_display_action": {
+    "default_title": "Dodaj do Todoist",
+    "default_label": "Todoist",
+    "default_icon": "icon.svg"
+  },
+  "commands": {
+    "add-to-todoist": {
+      "suggested_key": { "default": "Ctrl+Shift+Y" },
+      "description": "Dodaj zaznaczone wiadomości do Todoist"
+    }
+  },
+  "options_ui": { "page": "options.html" }
+}

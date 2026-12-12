@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Historia korespondencji</title>
+<link rel="stylesheet" href="history.css">
+</head>
+<body>
+<header class="top">
+  <form id="pick" role="search" autocomplete="off">
+    <label for="who" class="sr">Osoba: imię, nazwisko lub adres e-mail</label>
+    <input id="who" type="search" role="combobox" aria-expanded="false" placeholder="Osoba: imię, nazwisko lub adres e-mail" aria-describedby="who-err" aria-controls="suggest" aria-autocomplete="list">
+    <button type="submit">Pokaż</button>
+    <ul id="suggest" role="listbox" aria-label="Kontakty" hidden></ul>
+  </form>
+  <button type="button" id="closePanel" class="close" aria-label="Zamknij panel historii" title="Zamknij panel" hidden>✕</button>
+  <p id="who-err" class="error" hidden></p>
+  <a href="#" id="openOptions" class="link">Ustawienia wyglądu</a>
+</header>
+
+<main>
+  <section id="person" hidden>
+    <div class="avatar big" id="pAvatar" aria-hidden="true"></div>
+    <div>
+      <h1 id="pName"></h1>
+      <p id="pEmail" class="muted"></p>
+    </div>
+  </section>
+
+  <div id="tools" hidden>
+    <label for="filter" class="sr">Szukaj w historii</label>
+    <input id="filter" type="search" placeholder="Szukaj w historii (temat, treść, osoba)">
+    <label for="dir" class="sr">Kierunek</label>
+    <select id="dir">
+      <option value="all">Wszystkie</option>
+      <option value="in">Od tej osoby</option>
+      <option value="out">Do tej osoby</option>
+      <option value="att">Z załącznikami</option>
+    </select>
+  </div>
+
+  <p id="state" role="status" aria-live="polite"></p>
+  <ol id="list" aria-label="Wiadomości"></ol>
+  <button id="more" type="button" hidden>Pokaż więcej</button>
+</main>
+<script src="history.js"></script>
+</body>
+</html>

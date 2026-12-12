@@ -1,0 +1,22 @@
+[
+  {
+    "namespace": "quickAction",
+    "functions": [
+      {
+        "name": "start",
+        "type": "function",
+        "async": true,
+        "description": "Włącza obsługę klawiszy A, S, D, F w oknach poczty.",
+        "parameters": []
+      }
+    ],
+    "events": [
+      {
+        "name": "onTask",
+        "type": "function",
+        "description": "Naciśnięto S na wiadomości: zachowaj ją jako zadanie.",
+        "parameters": []
+      }
+    ]
+  }
+]

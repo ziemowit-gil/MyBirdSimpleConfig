@@ -1,0 +1,76 @@
+{
+  "manifest_version": 2,
+  "name": "Wygląd eM Client",
+  "description": "Ustawia Betterbirda w układzie podobnym do eM Client i dodaje historię korespondencji z osobą.",
+  "version": "3.5.1",
+  "author": "Fundacja FEER",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "emclient-look@feer.org.pl",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "messagesRead",
+    "accountsRead",
+    "addressBooks",
+    "menus",
+    "theme"
+  ],
+  "background": {
+    "scripts": [
+      "iconcss.js",
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_title": "Historia korespondencji",
+    "default_icon": "icon.svg"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "64": "icon.svg"
+  },
+  "experiment_apis": {
+    "emlook": {
+      "schema": "api/emlook/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "emlook"
+          ]
+        ],
+        "script": "api/emlook/implementation.js"
+      }
+    }
+  },
+  "message_display_action": {
+    "default_title": "Historia",
+    "default_label": "Historia",
+    "default_icon": "history.svg"
+  },
+  "commands": {
+    "em-forward": {
+      "description": "Przekaż (jak w eM Client)"
+    },
+    "em-mark-read": {
+      "description": "Oznacz jako przeczytane"
+    },
+    "em-mark-unread": {
+      "description": "Oznacz jako nieprzeczytane"
+    },
+    "em-get-mail": {
+      "description": "Pobierz pocztę"
+    },
+    "em-history": {
+      "description": "Historia z osobą z zaznaczonej wiadomości"
+    }
+  }
+}

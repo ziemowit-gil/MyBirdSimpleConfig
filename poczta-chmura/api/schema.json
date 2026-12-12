@@ -1,0 +1,49 @@
+[
+  {
+    "namespace": "feercloud",
+    "functions": [
+      {
+        "name": "createDpoczta",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "opts",
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      },
+      {
+        "name": "connectCloud",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "opts",
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      },
+      {
+        "name": "listDpoczta",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "setSignature",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "opts",
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      }
+    ]
+  }
+]

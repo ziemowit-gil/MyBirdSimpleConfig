@@ -1,0 +1,13 @@
+[
+  {
+    "namespace": "emicons",
+    "functions": [
+      {
+        "name": "setCss",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "css", "type": "string" }]
+      }
+    ]
+  }
+]

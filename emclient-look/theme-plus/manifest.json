@@ -1,0 +1,22 @@
+{
+  "manifest_version": 2,
+  "name": "eM Client – motyw i ikony",
+  "description": "Kolory w stylu eM Client (jasne lub ciemne jak system) i cienkie ikony Fluent dla Betterbirda.",
+  "version": "1.0.0",
+  "author": "Fundacja FEER",
+  "browser_specific_settings": {
+    "gecko": { "id": "emclient-theme-icons@feer.org.pl", "strict_min_version": "128.0" }
+  },
+  "permissions": ["theme"],
+  "background": { "scripts": ["colors.js", "iconcss.js", "background.js"] },
+  "experiment_apis": {
+    "emicons": {
+      "schema": "api/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["emicons"]],
+        "script": "api/implementation.js"
+      }
+    }
+  }
+}

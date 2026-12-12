@@ -1,0 +1,49 @@
+{
+  "manifest_version": 2,
+  "name": "Pokaż wszystkie nieprzeczytane",
+  "description": "Skrzynka „Nieprzeczytane” zbierająca nieprzeczytane wiadomości ze wszystkich kont.",
+  "version": "2.3.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pokaz-nieprzeczytane@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "icons": {
+    "32": "icon.svg",
+    "64": "icon.svg"
+  },
+  "permissions": [
+    "accountsRead",
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_title": "Pokaż wszystkie nieprzeczytane",
+    "default_label": "Nieprzeczytane",
+    "default_icon": "icon.svg"
+  },
+  "options_ui": {
+    "page": "options.html"
+  },
+  "experiment_apis": {
+    "nieprzeczytaneUi": {
+      "schema": "api/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "nieprzeczytaneUi"
+          ]
+        ],
+        "script": "api/implementation.js"
+      }
+    }
+  }
+}

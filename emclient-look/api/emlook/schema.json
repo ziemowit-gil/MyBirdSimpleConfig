@@ -1,0 +1,124 @@
+[
+  {
+    "namespace": "emlook",
+    "functions": [
+      {
+        "name": "apply",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "opts",
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      },
+      {
+        "name": "reset",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "doCommand",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "cmd",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "applyStyle",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "opts",
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      },
+      {
+        "name": "openUnifiedInbox",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "setPreviewOnly",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "enabled",
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "name": "info",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "historyPanel",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "action",
+            "type": "string",
+            "enum": [
+              "show",
+              "hide",
+              "state"
+            ]
+          },
+          {
+            "name": "query",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "setTabsToWindows",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "enabled",
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "name": "setClickOpens",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "enabled",
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "name": "setJunkFilterOff",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "off",
+            "type": "boolean"
+          }
+        ]
+      }
+    ]
+  }
+]
