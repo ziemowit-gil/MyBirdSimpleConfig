@@ -40,6 +40,7 @@ const PRESET = {
   resultsInWindow: true,
   clickOpens: true,
   junkOff: true,
+  quietSend: true,
   emHeader: true,
   folderMode: "all",
   compactFolders: false,

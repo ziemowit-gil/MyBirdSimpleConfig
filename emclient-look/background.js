@@ -21,6 +21,9 @@ browser.storage.local.get("opts").then(({ opts }) => {
   if (opts?.junkOff !== false) {
     browser.emlook.setJunkFilterOff(true);
   }
+  if (opts?.quietSend !== false) {
+    browser.emlook.setQuietSend(true);
+  }
   if (opts?.clickOpens !== false) {
     browser.emlook.setClickOpens(true);
   }
@@ -48,6 +51,16 @@ browser.runtime.onMessage.addListener(msg => {
   }
   if (msg?.cmd == "historyClose") {
     return hideHistory();
+  }
+});
+
+browser.compose.onAfterSend.addListener(async (tab, info) => {
+  if (!info.error && info.mode != "sendNow") {
+    return;
+  }
+  const { opts } = await browser.storage.local.get("opts");
+  if (opts?.quietSend !== false) {
+    browser.emlook.sendToast(!info.error).catch(console.error);
   }
 });
 

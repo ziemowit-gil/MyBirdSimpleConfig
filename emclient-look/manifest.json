@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Wygląd eM Client",
   "description": "Ustawia Betterbirda w układzie podobnym do eM Client i dodaje historię korespondencji z osobą.",
-  "version": "3.5.2",
+  "version": "3.6.0",
   "author": "Fundacja FEER",
   "browser_specific_settings": {
     "gecko": {
@@ -15,6 +15,7 @@
     "messagesRead",
     "accountsRead",
     "addressBooks",
+    "compose",
     "menus",
     "theme"
   ],

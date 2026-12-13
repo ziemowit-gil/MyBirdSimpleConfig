@@ -946,6 +946,7 @@ async function apply(s) {
   step(report, "Kliknięcie na liście", () => setClickOpens(s.clickOpens !== false));
 
   step(report, "Filtr niechcianej poczty", () => setJunkFilterOff(s.junkOff !== false));
+  step(report, "Wysyłanie", () => setQuietSend(s.quietSend !== false));
   step(report, "Podwójne kliknięcie na wiadomości", () => {
     const dc = s.doubleClick || "none";
     setPreviewOnly(dc == "none");
@@ -1037,6 +1038,7 @@ async function resetAll() {
   });
   step(report, "Styl dodatku", () => applyStyle({}));
   step(report, "Panel z boku", () => setPreviewOnly(false));
+  step(report, "Wysyłanie", () => setQuietSend(false));
   step(report, "Nagłówek wiadomości", () => {
     Services.xulStore.removeValue(MAIN_DOC, "messageHeader", "layout");
     setHeaderLayout(wins, DEFAULT_HEADER);
@@ -1137,6 +1139,38 @@ function setJunkFilterOff(off) {
   return `${off ? "wyłączony" : "włączony"} na ${count} kontach`;
 }
 
+// Wysyłanie bez okna postępu: zamiast niego krótki dymek „Wysłano” albo „Wystąpił błąd”.
+const SEND_PROGRESS_PREF = "mailnews.show_send_progress";
+const SEND_TOAST_ID = "emlookSendToast";
+
+function setQuietSend(enabled) {
+  if (enabled) {
+    Services.prefs.setBoolPref(SEND_PROGRESS_PREF, false);
+  } else {
+    Services.prefs.clearUserPref(SEND_PROGRESS_PREF);
+  }
+  return enabled ? "bez okna postępu, sam komunikat o wyniku" : "standardowe okno postępu";
+}
+
+function sendToast(ok) {
+  const win = Services.wm.getMostRecentWindow("mail:3pane");
+  if (!win) {
+    return false;
+  }
+  const doc = win.document;
+  doc.getElementById(SEND_TOAST_ID)?.remove();
+  const toast = doc.createElementNS("http://www.w3.org/1999/xhtml", "div");
+  toast.id = SEND_TOAST_ID;
+  toast.setAttribute("role", ok ? "status" : "alert");
+  toast.textContent = ok ? "Wysłano" : "Wystąpił błąd";
+  toast.style.cssText = `position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 2147483647;
+    padding: 10px 24px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; color: #fff;
+    background: ${ok ? "#1a7f37" : "#cf222e"}; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); pointer-events: none;`;
+  (doc.body || doc.documentElement).append(toast);
+  win.setTimeout(() => toast.remove(), ok ? 2500 : 6000);
+  return true;
+}
+
 function setClickOpens(enabled) {
   clickOpens = !!enabled;
   if (clickOpens) {
@@ -1193,6 +1227,10 @@ var emlook = class extends ExtensionCommon.ExtensionAPI {
       unpatchOpenTab(win);
     }
     applyStyle({ style: false });
+    Services.prefs.clearUserPref(SEND_PROGRESS_PREF);
+    for (const win of mailWindows()) {
+      win.document.getElementById(SEND_TOAST_ID)?.remove();
+    }
     historyWanted = false;
     unregisterHistoryListener();
     for (const win of mailWindows()) {
@@ -1215,6 +1253,8 @@ var emlook = class extends ExtensionCommon.ExtensionAPI {
         setTabsToWindows: async enabled => setTabsToWindows(enabled),
         setClickOpens: async enabled => setClickOpens(enabled),
         setJunkFilterOff: async off => setJunkFilterOff(off),
+        setQuietSend: async enabled => setQuietSend(enabled),
+        sendToast: async ok => sendToast(ok),
         historyPanel: async (action, query) => historyPanel(action, query),
       },
     };

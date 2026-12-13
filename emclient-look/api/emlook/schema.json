@@ -118,6 +118,28 @@
             "type": "boolean"
           }
         ]
+      },
+      {
+        "name": "setQuietSend",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "enabled",
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "name": "sendToast",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "ok",
+            "type": "boolean"
+          }
+        ]
       }
     ]
   }

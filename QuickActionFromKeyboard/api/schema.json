@@ -6,7 +6,7 @@
         "name": "start",
         "type": "function",
         "async": true,
-        "description": "Włącza obsługę klawiszy A, S, D, F w oknach poczty.",
+        "description": "Włącza obsługę klawiszy A, S, D, F, R, G w oknach poczty.",
         "parameters": []
       }
     ],

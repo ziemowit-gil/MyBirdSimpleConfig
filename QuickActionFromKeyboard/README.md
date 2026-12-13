@@ -12,6 +12,8 @@ Autor: ZG
 | `S` | Zachowaj jako zadanie |
 | `D` | Usuń |
 | `F` | Przekaż dalej |
+| `R` | Odpowiedz |
+| `G` | Odpowiedz wszystkim |
 
 Klawisze działają z listy wiadomości, z panelu podglądu i z osobnego okna wiadomości. Na liście akcja dotyczy zaznaczonych wiadomości, w podglądzie i w oknie wiadomości tej, która jest otwarta.
 
@@ -25,6 +27,8 @@ Betterbird ma własne skróty pod częścią tych liter. Wtyczka przy starcie na
 - `F` zwykle przechodzi do następnej wiadomości. Z wtyczką przekazuje dalej.
 - `A` archiwizuje tak samo jak wcześniej.
 - `D` nie miało przypisanej akcji.
+- `R` zwykle oznacza wątek jako przeczytany. Z wtyczką otwiera odpowiedź.
+- `G` nie miało przypisanej akcji. Z wtyczką otwiera odpowiedź do wszystkich.
 
 Skróty z modyfikatorami (na przykład Ctrl+F, Cmd+S) zostają bez zmian. Litery w menu obok poleceń nadal się wyświetlają, ale wbudowane skróty pod nimi nie działają, dopóki wtyczka jest włączona.
 

@@ -12,12 +12,14 @@ const COMMANDS = {
   a: "cmd_archive",
   d: "cmd_deleteMessage",
   f: "cmd_forward",
+  r: "cmd_reply",
+  g: "cmd_replyall",
 };
 const taskListeners = new Set();
 let started = false;
 
 const MAIL_TABS = ["mail3PaneTab", "mailMessageTab"];
-const KEYS = ["a", "s", "d", "f"];
+const KEYS = ["a", "s", "d", "f", "r", "g"];
 
 // Okno about:3pane albo about:message, którego dotyczy klawisz.
 function mailContext(target, topWin) {

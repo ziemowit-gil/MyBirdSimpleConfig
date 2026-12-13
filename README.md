@@ -21,8 +21,8 @@ Zostawiam, jak jest: to mały projekt napisany w kilka godzin. U mnie działa, u
 | Wtyczka | Wersja | Co robi | Źródła | Osobne repozytorium |
 | --- | --- | --- | --- | --- |
 | SearchListView | 1.0.1 | Wyniki wyszukiwania otwierają się od razu jako zwykła lista wiadomości, bez widoku fasetowego. | [SearchListView/](SearchListView/) | [ziemowit-gil/SearchListView](https://github.com/ziemowit-gil/SearchListView) |
-| QuickActionFromKeyboard | 1.1.1 | Akcje na wiadomości pod jednym klawiszem: A, S, D, F. | [QuickActionFromKeyboard/](QuickActionFromKeyboard/) | brak, tylko tutaj |
-| Wygląd eM Client | 3.5.2 | Układ i wygląd podobny do eM Client, panel historii korespondencji z osobą, otwieranie w oknach zamiast kart. | [emclient-look/](emclient-look/) | brak, tylko tutaj |
+| QuickActionFromKeyboard | 1.2.0 | Akcje na wiadomości pod jednym klawiszem: A, S, D, F, R, G. | [QuickActionFromKeyboard/](QuickActionFromKeyboard/) | brak, tylko tutaj |
+| Wygląd eM Client | 3.6.0 | Układ i wygląd podobny do eM Client, panel historii korespondencji z osobą, otwieranie w oknach zamiast kart, wysyłanie bez okna postępu (sam komunikat „Wysłano” albo „Wystąpił błąd”). | [emclient-look/](emclient-look/) | brak, tylko tutaj |
 | eM Client: motywy i ikony | 1.0.0 | Jasny i ciemny motyw oraz cienkie ikony Fluent. | [emclient-look/theme/](emclient-look/theme/), [emclient-look/theme-plus/](emclient-look/theme-plus/) | brak, tylko tutaj |
 | Betterbird to Todoist | 1.1.1 | Dodaje zaznaczone wiadomości jako zadania w Todoist. | [betterbird-to-todoist/](betterbird-to-todoist/) | brak, tylko tutaj |
 | Pokaż wszystkie nieprzeczytane | 2.3.1 | Skrzynka „Nieprzeczytane” zbierająca nieprzeczytane wiadomości ze wszystkich kont. | [pokaz-nieprzeczytane/](pokaz-nieprzeczytane/) | brak, tylko tutaj |
@@ -38,6 +38,8 @@ SearchListView i QuickActionFromKeyboard mają własne pliki README z opisem dzi
 | `S` | Zachowaj jako zadanie w Todoist | QuickActionFromKeyboard + Betterbird to Todoist |
 | `D` | Usuń | QuickActionFromKeyboard |
 | `F` | Przekaż dalej | QuickActionFromKeyboard |
+| `R` | Odpowiedz | QuickActionFromKeyboard |
+| `G` | Odpowiedz wszystkim | QuickActionFromKeyboard |
 | `Enter` | Otwórz wiadomość w osobnym oknie | Wygląd eM Client |
 | Pojedyncze kliknięcie | Otwórz wiadomość w osobnym oknie, gdy panel podglądu jest ukryty | Wygląd eM Client |
 | `Ctrl+Shift+Y` | Dodaj zaznaczone wiadomości do Todoist | Betterbird to Todoist |
