@@ -12,7 +12,9 @@ Repozytorium i całe to spektrum modyfikacji powstało w 3 godziny, w JavaScripc
 
 Zdecydowałem się dostosować Betterbirda (ale na Thunderbirdzie też działa) do mojego dotychczasowego stylu pracy z eM Client i przy okazji trochę go do niego upodobnić.
 
-Pakiet napisałem sam dla siebie. Rozpowszechniam tak, jak jest: bez gwarancji i bez obietnicy wsparcia.
+Pakiet napisałem sam dla siebie, w ucieczce przed subskrypcjami. Postanowiłem wykorzystać otwarty kod i zbudować zestaw wtyczek.
+
+Zostawiam, jak jest: to mały projekt napisany w kilka godzin. U mnie działa, u Ciebie też pewnie będzie, ale gwarancji nie ma.
 
 ## Wtyczki
 
