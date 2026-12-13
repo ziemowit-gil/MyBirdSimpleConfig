@@ -4,6 +4,12 @@ Konfiguracja Betterbirda by ZG: zestaw małych wtyczek, które razem robią z Be
 
 Sprawdzone na Betterbirdzie 153.9.0esr-bb15 (macOS).
 
+## Skąd to się wzięło
+
+Repozytorium i całe to spektrum modyfikacji powstało w 3 godziny, w JavaScripcie, jako odpowiedź na brak sensownej i szybkiej alternatywy dla psującego się od dłuższego czasu eM Client.
+
+Rozpowszechniam tak, jak jest: bez gwarancji i bez obietnicy wsparcia.
+
 ## Wtyczki
 
 | Wtyczka | Wersja | Co robi | Źródła | Osobne repozytorium |
