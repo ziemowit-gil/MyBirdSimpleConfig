@@ -8,6 +8,8 @@ Sprawdzone na Betterbirdzie 153.9.0esr-bb15 (macOS).
 
 Repozytorium i całe to spektrum modyfikacji powstało w 3 godziny, w JavaScripcie, jako odpowiedź na brak sensownej i szybkiej alternatywy dla psującego się od dłuższego czasu eM Client.
 
+Zdecydowałem się dostosować Betterbirda (ale na Thunderbirdzie też działa) do mojego dotychczasowego stylu pracy z eM Client i przy okazji trochę go do niego upodobnić.
+
 Pakiet napisałem sam dla siebie. Rozpowszechniam tak, jak jest: bez gwarancji i bez obietnicy wsparcia.
 
 ## Wtyczki
