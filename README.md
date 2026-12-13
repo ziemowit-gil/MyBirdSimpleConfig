@@ -12,7 +12,7 @@ Repozytorium i całe to spektrum modyfikacji powstało w 3 godziny, w JavaScripc
 
 Zdecydowałem się dostosować Betterbirda (ale na Thunderbirdzie też działa) do mojego dotychczasowego stylu pracy z eM Client i przy okazji trochę go do niego upodobnić.
 
-Pakiet napisałem sam dla siebie, w ucieczce przed subskrypcjami. Postanowiłem wykorzystać otwarty kod i zbudować zestaw wtyczek. To zwykłe wtyczki, instalowane i usuwane jak każdy inny dodatek.
+Pakiet napisałem sam dla siebie, w ucieczce przed subskrypcjami. Postanowiłem wykorzystać otwarty kod i zbudować zestaw wtyczek. To zwykłe wtyczki w formacie `*.xpi`, instalowane i usuwane jak każdy inny dodatek.
 
 Zostawiam, jak jest: to mały projekt napisany w kilka godzin. U mnie działa, u Ciebie też pewnie będzie, ale gwarancji nie ma.
 
