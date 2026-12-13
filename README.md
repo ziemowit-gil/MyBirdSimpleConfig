@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="MyBirdSimpleConfig: konfiguracja Betterbirda by ZG" width="660"></p>
+
 # MyBirdSimpleConfig
 
 Konfiguracja Betterbirda by ZG: zestaw małych wtyczek, które razem robią z Betterbirda prosty, wygodny program pocztowy.
