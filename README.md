@@ -20,7 +20,7 @@ Zostawiam, jak jest: to mały projekt napisany w kilka godzin. U mnie działa, u
 
 | Wtyczka | Wersja | Co robi | Źródła | Osobne repozytorium |
 | --- | --- | --- | --- | --- |
-| SearchListView | 1.0.1 | Wyniki wyszukiwania otwierają się od razu jako zwykła lista wiadomości, bez widoku fasetowego. | [SearchListView/](SearchListView/) | [ziemowit-gil/SearchListView](https://github.com/ziemowit-gil/SearchListView) |
+| SearchListView | 1.1.0 | Wyniki wyszukiwania otwierają się od razu jako zwykła lista wiadomości, bez widoku fasetowego. Zapisane filtry wyszukiwania: pasek kryteriów, przypięte pigułki, skróty Ctrl+Alt+1…9, eksport i import JSON. | [SearchListView/](SearchListView/) | [ziemowit-gil/SearchListView](https://github.com/ziemowit-gil/SearchListView) |
 | QuickActionFromKeyboard | 1.2.0 | Akcje na wiadomości pod jednym klawiszem: A, S, D, F, R, G. | [QuickActionFromKeyboard/](QuickActionFromKeyboard/) | brak, tylko tutaj |
 | Wygląd eM Client | 3.6.0 | Układ i wygląd podobny do eM Client, panel historii korespondencji z osobą, otwieranie w oknach zamiast kart, wysyłanie bez okna postępu (sam komunikat „Wysłano” albo „Wystąpił błąd”). | [emclient-look/](emclient-look/) | brak, tylko tutaj |
 | eM Client: motywy i ikony | 1.0.0 | Jasny i ciemny motyw oraz cienkie ikony Fluent. | [emclient-look/theme/](emclient-look/theme/), [emclient-look/theme-plus/](emclient-look/theme-plus/) | brak, tylko tutaj |
