@@ -2,17 +2,14 @@
   "manifest_version": 2,
   "name": "Pokaż wszystkie nieprzeczytane",
   "description": "Skrzynka „Nieprzeczytane” zbierająca nieprzeczytane wiadomości ze wszystkich kont.",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "browser_specific_settings": {
     "gecko": {
       "id": "pokaz-nieprzeczytane@local",
       "strict_min_version": "128.0"
     }
   },
-  "icons": {
-    "32": "icon.svg",
-    "64": "icon.svg"
-  },
+  "icons": { "64": "logo-icon.svg" },
   "permissions": [
     "accountsRead",
     "storage"

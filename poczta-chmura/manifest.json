@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "FEER: Poczta i chmura",
   "description": "Konto dPoczty, kontakty (CardDAV) i kalendarze (CalDAV) z chmury FEER oraz duże załączniki przez WebDAV.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "Fundacja FEER",
   "browser_specific_settings": {
     "gecko": {
@@ -29,9 +29,7 @@
     "page": "options.html",
     "open_in_tab": true
   },
-  "icons": {
-    "64": "icon.svg"
-  },
+  "icons": { "64": "logo-icon.svg" },
   "cloud_file": {
     "name": "Chmura FEER",
     "management_url": "options.html",

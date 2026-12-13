@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Wygląd eM Client",
   "description": "Ustawia Betterbirda w układzie podobnym do eM Client i dodaje historię korespondencji z osobą.",
-  "version": "3.5.1",
+  "version": "3.5.2",
   "author": "Fundacja FEER",
   "browser_specific_settings": {
     "gecko": {
@@ -32,9 +32,7 @@
     "page": "options.html",
     "open_in_tab": true
   },
-  "icons": {
-    "64": "icon.svg"
-  },
+  "icons": { "64": "logo-icon.svg" },
   "experiment_apis": {
     "emlook": {
       "schema": "api/emlook/schema.json",

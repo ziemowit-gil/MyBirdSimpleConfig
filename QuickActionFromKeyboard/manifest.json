@@ -2,8 +2,9 @@
   "manifest_version": 2,
   "name": "QuickActionFromKeyboard",
   "description": "Szybkie akcje na wiadomości jednym klawiszem: A archiwizuj, S zachowaj jako zadanie, D usuń, F przekaż dalej.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "ZG",
+  "icons": { "64": "logo-icon.svg" },
   "browser_specific_settings": {
     "gecko": {
       "id": "quickactionfromkeyboard@zg.local",
