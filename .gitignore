@@ -1,3 +1,4 @@
 dist/
 *.xpi
 .DS_Store
+things.local.json

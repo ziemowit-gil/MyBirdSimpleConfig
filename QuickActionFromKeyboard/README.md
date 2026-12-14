@@ -9,7 +9,7 @@ Autor: ZG
 | Klawisz | Akcja |
 | --- | --- |
 | `A` | Archiwizuj |
-| `S` | Zachowaj jako zadanie |
+| `S` | Przekaż do Things (albo zachowaj jako zadanie w Todoist) |
 | `D` | Usuń |
 | `F` | Przekaż dalej |
 | `R` | Odpowiedz |
@@ -23,7 +23,7 @@ Jedyny wyjątek to pola tekstowe (wyszukiwarka, szybki filtr, edytor wiadomości
 
 Betterbird ma własne skróty pod częścią tych liter. Wtyczka przy starcie najpierw je wyłącza (ustawia `disabled` na elementach `<key>` bez modyfikatorów w oknie głównym i w oknie wiadomości), a dopiero potem zaczyna nasłuchiwać klawiszy:
 
-- `S` zwykle przełącza gwiazdkę. Z wtyczką zapisuje zadanie.
+- `S` zwykle przełącza gwiazdkę. Z wtyczką przekazuje wiadomość do Things albo zapisuje zadanie.
 - `F` zwykle przechodzi do następnej wiadomości. Z wtyczką przekazuje dalej.
 - `A` archiwizuje tak samo jak wcześniej.
 - `D` nie miało przypisanej akcji.
@@ -34,9 +34,23 @@ Skróty z modyfikatorami (na przykład Ctrl+F, Cmd+S) zostają bez zmian. Litery
 
 Usuwanie pod `D` działa jak klawisz Delete: wiadomość trafia do kosza, bez pytania o potwierdzenie.
 
-## Zachowaj jako zadanie
+## Przekaż do Things
 
-`S` nie zapisuje zadania samodzielnie. Wtyczka wysyła polecenie `add-selected` do dodatku o identyfikatorze `betterbird-to-todoist@local`, który tworzy zadanie w Todoist z zaznaczonej wiadomości. Jeśli tego dodatku nie ma albo nie obsługuje polecenia, po naciśnięciu `S` pojawia się powiadomienie z informacją, a pozostałe klawisze działają normalnie.
+W opcjach wtyczki (Dodatki i motywy → QuickActionFromKeyboard → Opcje) wpisz swój adres Mail to Things. Znajdziesz go w Things: Ustawienia → Things Cloud → Mail to Things. Od tej chwili `S` przekazuje zaznaczone wiadomości na ten adres, a Things robi z każdej zadanie w Skrzynce: temat wiadomości jest tytułem, treść notatką.
+
+Wiadomość wychodzi z konta, na które przyszła, bez „Fwd:” w temacie i bez kopii w „Wysłanych”. Na chwilę pojawia się okno tworzenia wiadomości, które samo się zamyka. Po wysłaniu wtyczka pokazuje powiadomienie.
+
+Adres można też podać przed zbudowaniem paczki, w pliku `things.local.json` obok `manifest.json` (plik jest w `.gitignore`):
+
+```json
+{ "thingsAddress": "add-to-things-…@things.email" }
+```
+
+Adres wpisany w opcjach ma pierwszeństwo przed plikiem.
+
+## Zachowaj jako zadanie w Todoist
+
+Gdy adres Things jest pusty, `S` wysyła polecenie `add-selected` do dodatku o identyfikatorze `betterbird-to-todoist@local`, który tworzy zadanie w Todoist z zaznaczonej wiadomości. Jeśli tego dodatku nie ma albo nie obsługuje polecenia, po naciśnięciu `S` pojawia się powiadomienie i otwierają się opcje wtyczki, a pozostałe klawisze działają normalnie.
 
 Żeby podłączyć inny menedżer zadań, zmień identyfikator w [background.js](background.js) i dodaj w swoim dodatku nasłuch `runtime.onMessageExternal` na `{ cmd: "add-selected" }`.
 
@@ -66,7 +80,8 @@ Dodatki i motywy → QuickActionFromKeyboard → Usuń. Wbudowane skróty Better
 | Plik | Rola |
 | --- | --- |
 | `manifest.json` | opis wtyczki |
-| `background.js` | przekazuje `S` do dodatku z zadaniami |
+| `background.js` | `S`: przekazuje wiadomość do Things albo do dodatku z zadaniami |
+| `options.html`, `options.js` | opcje: adres Mail to Things |
 | `api/schema.json` | definicja Experiment API |
 | `api/implementation.js` | nasłuch klawiszy w oknach poczty i wykonanie poleceń |
 | `build.sh` | pakuje wtyczkę do `quickactionfromkeyboard.xpi` |

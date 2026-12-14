@@ -21,7 +21,7 @@ Zostawiam, jak jest: to mały projekt napisany w kilka godzin. U mnie działa, u
 | Wtyczka | Wersja | Co robi | Źródła | Osobne repozytorium |
 | --- | --- | --- | --- | --- |
 | SearchListView | 1.1.0 | Wyniki wyszukiwania otwierają się od razu jako zwykła lista wiadomości, bez widoku fasetowego. Zapisane filtry wyszukiwania: pasek kryteriów, przypięte pigułki, skróty Ctrl+Alt+1…9, eksport i import JSON. | [SearchListView/](SearchListView/) | [ziemowit-gil/SearchListView](https://github.com/ziemowit-gil/SearchListView) |
-| QuickActionFromKeyboard | 1.2.0 | Akcje na wiadomości pod jednym klawiszem: A, S, D, F, R, G. | [QuickActionFromKeyboard/](QuickActionFromKeyboard/) | brak, tylko tutaj |
+| QuickActionFromKeyboard | 1.3.0 | Akcje na wiadomości pod jednym klawiszem: A, S, D, F, R, G. `S` przekazuje wiadomość do Things (Mail to Things). | [QuickActionFromKeyboard/](QuickActionFromKeyboard/) | brak, tylko tutaj |
 | Wygląd eM Client | 3.6.0 | Układ i wygląd podobny do eM Client, panel historii korespondencji z osobą, otwieranie w oknach zamiast kart, wysyłanie bez okna postępu (sam komunikat „Wysłano” albo „Wystąpił błąd”). | [emclient-look/](emclient-look/) | brak, tylko tutaj |
 | eM Client: motywy i ikony | 1.0.0 | Jasny i ciemny motyw oraz cienkie ikony Fluent. | [emclient-look/theme/](emclient-look/theme/), [emclient-look/theme-plus/](emclient-look/theme-plus/) | brak, tylko tutaj |
 | Betterbird to Todoist | 1.1.1 | Dodaje zaznaczone wiadomości jako zadania w Todoist. | [betterbird-to-todoist/](betterbird-to-todoist/) | brak, tylko tutaj |
@@ -35,7 +35,7 @@ SearchListView i QuickActionFromKeyboard mają własne pliki README z opisem dzi
 | Klawisz | Akcja | Wtyczka |
 | --- | --- | --- |
 | `A` | Archiwizuj | QuickActionFromKeyboard |
-| `S` | Zachowaj jako zadanie w Todoist | QuickActionFromKeyboard + Betterbird to Todoist |
+| `S` | Przekaż do Things; bez adresu Things: zachowaj jako zadanie w Todoist | QuickActionFromKeyboard (+ Betterbird to Todoist) |
 | `D` | Usuń | QuickActionFromKeyboard |
 | `F` | Przekaż dalej | QuickActionFromKeyboard |
 | `R` | Odpowiedz | QuickActionFromKeyboard |
