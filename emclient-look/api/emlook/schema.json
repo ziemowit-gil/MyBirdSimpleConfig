@@ -109,6 +109,17 @@
         ]
       },
       {
+        "name": "setAttachmentsView",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "enabled",
+            "type": "boolean"
+          }
+        ]
+      },
+      {
         "name": "setJunkFilterOff",
         "type": "function",
         "async": true,

@@ -609,6 +609,114 @@ const EM_VIEW_CSS = `
 }
 `;
 
+const ATTACH_PREFS = {
+  "mailnews.attachments.display.top": true,
+  "mailnews.attachments.display.start_expanded": true,
+};
+
+function setAttachmentsView(enabled) {
+  for (const [k, v] of Object.entries(ATTACH_PREFS)) {
+    if (enabled) {
+      Services.prefs.setBoolPref(k, v);
+    } else {
+      Services.prefs.clearUserPref(k);
+    }
+  }
+  return enabled ? "nad treścią, rozwinięte, jako kafelki" : "zwykłe Betterbirda";
+}
+
+const ATTACH_CSS = `
+@-moz-document url("about:message") {
+  #attachmentView {
+    --att-card: light-dark(#f3f3f3, #2b2b2b);
+    --att-tile: light-dark(#ffffff, #1f1f1f);
+    --att-line: light-dark(#dcdcdc, #474747);
+    --att-link: light-dark(#0b5bd3, #8ab4ff);
+    --att-muted: light-dark(#555555, #b5b5b5);
+    --att-sel: light-dark(#dbe8fb, #2f3d55);
+    --att-sel-text: light-dark(#1b1b1b, #f0f0f0);
+    background: var(--att-card) !important;
+    color: inherit !important;
+    border: 1px solid var(--att-line) !important;
+    border-radius: 6px !important;
+    margin: 0 12px 8px !important;
+    min-block-size: 0 !important;
+  }
+  #attachmentView.list-expanded { max-block-size: min(var(--preferred-height, 220px), 40%) !important; }
+  #attachment-splitter { border-color: transparent !important; }
+  #attachmentBar {
+    background: transparent !important;
+    color: inherit !important;
+    padding: 4px 6px !important;
+    border: none !important;
+  }
+  #attachmentCount { font-weight: 600 !important; }
+  #attachmentView.list-expanded :is(#attachmentNameSep, #attachmentName, #attachmentSize) { display: none !important; }
+  #attachmentSize { opacity: 1 !important; color: var(--att-muted) !important; }
+  #attachmentList {
+    background: transparent !important;
+    color: inherit !important;
+    border: none !important;
+    padding: 2px 8px 8px !important;
+    gap: 6px !important;
+    overflow-y: auto !important;
+  }
+  #attachmentList .attachmentItem {
+    display: grid !important;
+    grid-template-columns: 24px minmax(0, max-content) 1fr;
+    grid-template-areas: "icon name ext" "icon size size";
+    align-items: center !important;
+    column-gap: 0 !important;
+    row-gap: 1px !important;
+    inline-size: 230px !important;
+    min-inline-size: 0 !important;
+    max-inline-size: 100% !important;
+    box-sizing: border-box !important;
+    padding: 6px 10px 6px 8px !important;
+    background: var(--att-tile) !important;
+    color: inherit !important;
+    border: 1px solid var(--att-line) !important;
+    border-radius: 6px !important;
+  }
+  #attachmentList .attachmentItem:hover { border-color: var(--att-link) !important; }
+  #attachmentList .attachmentItem[selected="true"],
+  #attachmentList:focus .attachmentItem[selected="true"] {
+    background: var(--att-sel) !important;
+    color: var(--att-sel-text) !important;
+    border-color: var(--att-link) !important;
+  }
+  #attachmentList:focus-visible .attachmentItem[current="true"] {
+    outline: 2px solid var(--att-link) !important;
+    outline-offset: 1px !important;
+  }
+  #attachmentList .attachmentItem > .attachmentcell-icon {
+    grid-area: icon;
+    inline-size: 20px !important;
+    block-size: 20px !important;
+    margin: 0 !important;
+  }
+  #attachmentList .attachmentItem > .attachmentcell-name {
+    grid-area: name;
+    margin: 0 0 0 6px !important;
+    font-weight: 600;
+  }
+  #attachmentList .attachmentItem > .attachmentcell-extension {
+    grid-area: ext;
+    margin: 0 !important;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  #attachmentList .attachmentItem > .attachmentcell-size {
+    grid-area: size;
+    margin: 0 0 0 6px !important;
+    opacity: 1 !important;
+    color: var(--att-muted) !important;
+    font-size: 0.9em;
+  }
+  #attachmentList .attachmentItem[selected="true"] > .attachmentcell-size { color: inherit !important; }
+}
+`;
+
 function applyStyle(opts) {
   const sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
   if (registeredSheet && sss.sheetRegistered(registeredSheet, sss.USER_SHEET)) {
@@ -625,6 +733,10 @@ function applyStyle(opts) {
   if (opts?.emView) {
     css += EM_VIEW_CSS;
     notes.push("widok wiadomości jak w eM Client");
+  }
+  if (opts?.emAttachments) {
+    css += ATTACH_CSS;
+    notes.push("załączniki jako kafelki");
   }
   if (opts?.emList) {
     css += LIST_CSS;
@@ -696,6 +808,8 @@ const LIGHT_BOOLS = {
 const WEEKDAY_PREFS = ["d0sundaysoff", "d1mondaysoff", "d2tuesdaysoff", "d3wednesdaysoff", "d4thursdaysoff", "d5fridaysoff", "d6saturdaysoff"];
 const TOUCHED_PREFS = [
   "mail.pane_config.dynamic",
+  "mailnews.attachments.display.top",
+  "mailnews.attachments.display.start_expanded",
   "mail.threadpane.listview",
   "mail.threadpane.cardsview.rowcount",
   "mail.threadpane.use_correspondents",
@@ -954,6 +1068,8 @@ async function apply(s) {
     Services.prefs.setBoolPref("mail.tabs.loadInBackground", false);
     return { none: "nic, tylko panel z boku", tab: "otwiera kartę", window: "otwiera okno" }[dc];
   });
+
+  step(report, "Załączniki", () => setAttachmentsView(!!s.emAttachments));
 
   step(report, "Nagłówek wiadomości", () => {
     setHeaderLayout(wins, s.emHeader ? EM_HEADER : DEFAULT_HEADER);
@@ -1252,6 +1368,7 @@ var emlook = class extends ExtensionCommon.ExtensionAPI {
         setPreviewOnly: async enabled => setPreviewOnly(enabled),
         setTabsToWindows: async enabled => setTabsToWindows(enabled),
         setClickOpens: async enabled => setClickOpens(enabled),
+        setAttachmentsView: async enabled => setAttachmentsView(enabled),
         setJunkFilterOff: async off => setJunkFilterOff(off),
         setQuietSend: async enabled => setQuietSend(enabled),
         sendToast: async ok => sendToast(ok),

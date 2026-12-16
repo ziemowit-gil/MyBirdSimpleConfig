@@ -28,7 +28,9 @@ browser.storage.local.get("opts").then(({ opts }) => {
     browser.emlook.setClickOpens(true);
   }
   if (opts) {
-    withIcons(opts).then(o => browser.emlook.applyStyle(o));
+    const att = opts.emAttachments !== false;
+    browser.emlook.setAttachmentsView(att);
+    withIcons({ ...opts, emAttachments: att }).then(o => browser.emlook.applyStyle(o));
     const previewOnly = opts.doubleClick ? opts.doubleClick == "none" : !!opts.previewOnly;
     if (previewOnly) {
       browser.emlook.setPreviewOnly(true);

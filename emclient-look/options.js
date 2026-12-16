@@ -27,6 +27,7 @@ const PRESET = {
   monoIcons: true,
   emList: true,
   emView: true,
+  emAttachments: true,
   emCompose: true,
   emCalendar: true,
   density: "1",
